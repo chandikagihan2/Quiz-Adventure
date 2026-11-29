@@ -1,0 +1,26 @@
+/* Setup Page */
+body {
+    background: linear-gradient(135deg, #0f172a, #1e3a8a);
+    min-height: 100vh;
+    font-family: Arial, sans-serif;
+}
+
+/* Setup Heading */
+main h1 {
+    color: white;
+    font-weight: bold;
+}
+
+/* Setup Card */
+.card {
+    max-width: 700px;
+    margin: auto;
+    border-radius: 20px;
+}
+
+/* Start Button */
+.btn-primary {
+    padding: 12px 35px;
+    border-radius: 10px;
+    font-weight: bold;
+}
