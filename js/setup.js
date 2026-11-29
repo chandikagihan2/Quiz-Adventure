@@ -1,12 +1,14 @@
 const studentInput = document.getElementById("studentCount");
-console.log(studentInput.value);
-
 const gradeInput = document.getElementById("grade");
-console.log(gradeInput.value);
 
 const startButton = document.getElementById("startGame");
-    startButton.addEventListener("click", function () {
 
-        console.log("Game Starting!");
+function startGame() {
+    console.log(studentInput.value);
+    console.log(gradeInput.value);
+    console.log("Game Starting!");
+}
 
-    });
+startButton.addEventListener("click", function () {
+    startGame();
+});
