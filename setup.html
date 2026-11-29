@@ -12,71 +12,77 @@
 </head>
 
 <body>
-    <main class="container mt-5">
+    <main class="container py-5">
 
-        <h1 class="text-center">Teacher Setup</h1>
+        <h1 class="text-center mb-4">Teacher Setup</h1>
 
-        <div class="mt-4">
-            <label for="grade" class="form-label">Select Grade</label>
-            <select id="grade" class="form-select">
+        <div class="card shadow p-4">
 
-                <option value="">Select Grade</option>
-                <option value="1">Grade 1</option>
-                <option value="2">Grade 2</option>
-                <option value="3">Grade 3</option>
-                <option value="4">Grade 4</option>
-                <option value="5">Grade 5</option>
+            <div class="row g-4">
 
-            </select>
+                <!-- Grade -->
+                <div class="col-md-6">
+
+                    <label for="grade" class="form-label">Select Grade</label>
+
+                    <select id="grade" class="form-select">
+                        <option value="">Select Grade</option>
+                        <option value="1">Grade 1</option>
+                        <option value="2">Grade 2</option>
+                        <option value="3">Grade 3</option>
+                        <option value="4">Grade 4</option>
+                        <option value="5">Grade 5</option>
+                    </select>
+
+                </div>
+
+                <!-- Student Count -->
+                <div class="col-md-6">
+
+                    <label for="studentCount" class="form-label">
+                        Number of Students
+                    </label>
+
+                    <input type="number" id="studentCount" class="form-control" placeholder="Enter student count"
+                        min="2">
+
+                </div>
+
+                <!-- Timer -->
+                <div class="col-md-6">
+
+                    <label for="timer" class="form-label">
+                        Time per Question
+                    </label>
+
+                    <select id="timer" class="form-select">
+                        <option value="15">15 Seconds</option>
+                        <option value="30" selected>30 Seconds</option>
+                        <option value="45">45 Seconds</option>
+                        <option value="60">60 Seconds</option>
+                    </select>
+
+                </div>
+
+                <!-- Rounds -->
+                <div class="col-md-6">
+
+                    <label for="rounds" class="form-label">
+                        Number of Rounds
+                    </label>
+
+                    <select id="rounds" class="form-select">
+                        <option value="5">5 Rounds</option>
+                        <option value="10" selected>10 Rounds</option>
+                        <option value="15">15 Rounds</option>
+                        <option value="20">20 Rounds</option>
+                    </select>
+
+                </div>
+            </div>
         </div>
 
     </main>
-
-
-    <!-- Student Count -->
-    <div class="mt-4">
-
-        <label for="studentCount" class="form-label">
-            Number of Students
-        </label>
-
-        <input type="number" id="studentCount" class="form-control" placeholder="Enter student count" min="2">
-    </div>
-
-    <!-- Timer Selection -->
-    <div class="mt-4">
-
-        <label for="timer" class="form-label">
-            Time per Question
-        </label>
-
-        <select id="timer" class="form-select">
-
-            <option value="15">15 Seconds</option>
-            <option value="30" selected>30 Seconds</option>
-            <option value="45">45 Seconds</option>
-            <option value="60">60 Seconds</option>
-
-        </select>
-    </div>
-
-    <!-- Rounds Selection -->
-    <div class="mt-4">
-
-        <label for="rounds" class="form-label">
-            Number of Rounds
-        </label>
-
-        <select id="rounds" class="form-select">
-
-            <option value="5">5 Rounds</option>
-            <option value="10" selected>10 Rounds</option>
-            <option value="15">15 Rounds</option>
-            <option value="20">20 Rounds</option>
-
-        </select>
-
-    </div>
 
 </body>
 
