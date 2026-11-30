@@ -12,12 +12,16 @@ function startGame() {
     const selectedTimer = Number(timerInput.value);
     const selectedRounds = Number(roundsInput.value);
 
-    console.log("Students:", totalStudents);
-    console.log("Grade:", selectedGrade);
-    console.log("Timer:", selectedTimer);
-    console.log("Rounds:", selectedRounds);
+    const gameSettings = {
+        students: totalStudents,
+        grade: selectedGrade,
+        timer: selectedTimer,
+        rounds: selectedRounds
+    };
 
-    console.log("Game Starting!");
+    localStorage.setItem("gameSettings", JSON.stringify(gameSettings));
+
+    window.location.href = "game.html";
 }
 
 startButton.addEventListener("click", function () {
