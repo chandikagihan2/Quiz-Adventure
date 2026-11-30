@@ -13,3 +13,23 @@ document.getElementById("timer").textContent =
 
 document.getElementById("rounds").textContent =
     "Rounds: " + gameSettings.rounds;
+
+const ropeMarker = document.getElementById("ropeMarker");
+
+let ropePosition = 50;
+
+function pullBlue() {
+
+    ropePosition = ropePosition - 5;
+
+    ropeMarker.style.left = ropePosition + "%";
+
+}
+
+function pullRed() {
+
+    ropePosition = ropePosition + 5;
+
+    ropeMarker.style.left = ropePosition + "%";
+
+}    
