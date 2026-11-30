@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -11,54 +12,123 @@
     <link rel="stylesheet" href="css/game.css">
 </head>
 
-<body class="bg-dark text-white">
+<body>
 
-    <div class="container py-5">
+    <div class="game-container">
 
-        <h1 class="text-center mb-4">Quiz Adventure</h1>
+        <!-- BLUE TEAM -->
+        <div class="team-panel blue-panel">
 
-        <div class="card p-4 text-dark">
+            <div class="team-header">
+                <span>TEAM A</span>
+                <span class="score">0</span>
+            </div>
 
-            <h3>Game Settings</h3>
+            <div class="question-box">
+                <h2>5 + 5 = ?</h2>
+            </div>
 
-            <p id="students"></p>
-            <p id="grade"></p>
-            <p id="timer"></p>
-            <p id="rounds"></p>
+            <div class="answer-display">
+                0
+            </div>
+
+            <div class="number-pad">
+
+                <button>1</button>
+                <button>2</button>
+                <button>3</button>
+
+                <button>4</button>
+                <button>5</button>
+                <button>6</button>
+
+                <button>7</button>
+                <button>8</button>
+                <button>9</button>
+
+                <button class="wrong-btn">✖</button>
+                <button>0</button>
+                <button class="correct-btn">✔</button>
+
+            </div>
 
         </div>
 
-        <div class="game-area mt-4">
 
-            <div class="row text-center">
+        <!-- MIDDLE AREA -->
+        <div class="middle-panel">
 
-                <div class="col-md-5">
-                    <div class="team-box blue-team">
-                        <h2>TEAM A</h2>
-                        <h3>BLUE</h3>
-                        <p>Power: 0</p>
-                    </div>
+            <div class="middle-header">
+
+                <div class="team-info">
+                    <small>TEAM A</small>
+                    <h6>0</h6>
                 </div>
 
-                <div class="col-md-2">
-                    <h2>VS</h2>
+                <div class="timer">
+                    ⏱ 00:30
                 </div>
 
-                <div class="col-md-5">
-                    <div class="team-box red-team">
-                        <h2>TEAM B</h2>
-                        <h3>RED</h3>
-                        <p>Power: 0</p>
-                    </div>
+                <div class="team-info">
+                    <small>TEAM B</small>
+                    <h6>0</h6>
+                </div>
+
+            </div>
+
+            <div class="tug-area">
+
+                <div class="center-line"></div>
+
+                <div class="tug-placeholder">
+                    🪢
                 </div>
 
             </div>
 
         </div>
-            
-        
+
+
+        <!-- RED TEAM -->
+        <div class="team-panel red-panel">
+
+            <div class="team-header">
+                <span>TEAM B</span>
+                <span class="score">0</span>
+            </div>
+
+            <div class="question-box">
+                <h2>9 + 9 = ?</h2>
+            </div>
+
+            <div class="answer-display">
+                0
+            </div>
+
+            <div class="number-pad">
+
+                <button>1</button>
+                <button>2</button>
+                <button>3</button>
+
+                <button>4</button>
+                <button>5</button>
+                <button>6</button>
+
+                <button>7</button>
+                <button>8</button>
+                <button>9</button>
+
+                <button class="wrong-btn">✖</button>
+                <button>0</button>
+                <button class="correct-btn">✔</button>
+
+            </div>
+
+        </div>
 
     </div>
+
 
     <script src="js/game.js"></script>
 
