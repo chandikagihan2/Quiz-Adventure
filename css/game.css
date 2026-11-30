@@ -26,3 +26,28 @@ h1 {
     font-size: 18px;
     margin-bottom: 15px;
 }
+
+.team-box {
+    padding: 30px;
+    border-radius: 20px;
+    color: white;
+    margin-bottom: 20px;
+}
+
+.blue-team {
+    background-color: #2563eb;
+}
+
+.red-team {
+    background-color: #dc2626;
+}
+
+.team-box h2 {
+    font-weight: bold;
+}
+
+.team-box p {
+    font-size: 22px;
+    font-weight: bold;
+}
+
