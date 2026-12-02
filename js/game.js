@@ -32,4 +32,28 @@ function pullRed() {
 
     ropeMarker.style.left = ropePosition + "%";
 
-}    
+}  
+
+// Rope Movement
+
+const ropeMarker = document.getElementById("ropeMarker");
+
+let ropePosition = 50;
+
+function pullBlue() {
+
+    if (ropePosition > 5) {
+        ropePosition -= 5;
+    }
+
+    ropeMarker.style.left = ropePosition + "%";
+}
+
+function pullRed() {
+
+    if (ropePosition < 95) {
+        ropePosition += 5;
+    }
+
+    ropeMarker.style.left = ropePosition + "%";
+}
