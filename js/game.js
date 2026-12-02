@@ -57,3 +57,11 @@ function pullRed() {
 
     ropeMarker.style.left = ropePosition + "%";
 }
+
+function resetRope() {
+
+    ropePosition = 50;
+
+    ropeMarker.style.left = "50%";
+
+}
