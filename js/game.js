@@ -76,3 +76,17 @@ function updatePower() {
     document.getElementById("redPower").textContent = redPower;
 
 }
+
+function checkWinner() {
+
+    if (ropePosition <= 5) {
+
+        alert("BLUE TEAM WINS!");
+
+    } else if (ropePosition >= 95) {
+
+        alert("RED TEAM WINS!");
+
+    }
+
+}
