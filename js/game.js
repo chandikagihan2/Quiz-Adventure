@@ -65,3 +65,14 @@ function resetRope() {
     ropeMarker.style.left = "50%";
 
 }
+
+let bluePower = 0;
+let redPower = 0;
+
+function updatePower() {
+
+    document.getElementById("bluePower").textContent = bluePower;
+
+    document.getElementById("redPower").textContent = redPower;
+
+}
