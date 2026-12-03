@@ -80,3 +80,52 @@ document.querySelectorAll(".red-panel [data-number]").forEach(button => {
     });
 
 });
+
+// CLEAR BLUE ANSWER
+document.getElementById("blueClear").addEventListener("click", function () {
+
+    blueInput = "";
+    blueAnswer.textContent = "0";
+
+});
+
+
+// SUBMIT BLUE ANSWER
+document.getElementById("blueSubmit").addEventListener("click", function () {
+
+    if (blueInput === "") {
+        alert("Please enter your answer!");
+        return;
+    }
+
+    if (Number(blueInput) === 10) {
+        alert("Correct Answer!");
+    } else {
+        alert("Wrong Answer!");
+    }
+
+});
+
+// CLEAR RED ANSWER
+document.getElementById("redClear").addEventListener("click", function () {
+
+    redInput = "";
+    redAnswer.textContent = "0";
+
+});
+
+// SUBMIT RED ANSWER
+document.getElementById("redSubmit").addEventListener("click", function () {
+
+    if (redInput === "") {
+        alert("Please enter your answer!");
+        return;
+    }
+
+    if (Number(redInput) === 18) {
+        alert("Correct Answer!");
+    } else {
+        alert("Wrong Answer!");
+    }
+
+});
