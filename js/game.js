@@ -46,3 +46,37 @@ function updateGame() {
         alert("RED TEAM WINS!");
     }
 }
+
+// BLUE TEAM
+let blueInput = "";
+
+const blueAnswer = document.getElementById("blueAnswer");
+
+document.querySelectorAll(".blue-panel [data-number]").forEach(button => {
+
+    button.addEventListener("click", function () {
+
+        blueInput += this.dataset.number;
+
+        blueAnswer.textContent = blueInput;
+
+    });
+
+});
+
+// RED TEAM
+let redInput = "";
+
+const redAnswer = document.getElementById("redAnswer");
+
+document.querySelectorAll(".red-panel [data-number]").forEach(button => {
+
+    button.addEventListener("click", function () {
+
+        redInput += this.dataset.number;
+
+        redAnswer.textContent = redInput;
+
+    });
+
+});
