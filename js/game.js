@@ -123,6 +123,15 @@ document.getElementById("redClear").addEventListener("click", function () {
 
 });
 
+// CLEAR RED ANSWER
+document.getElementById("redClear").addEventListener("click", function () {
+
+    redInput = "";
+    redAnswer.textContent = "0";
+
+});
+
+
 // SUBMIT RED ANSWER
 document.getElementById("redSubmit").addEventListener("click", function () {
 
@@ -132,9 +141,19 @@ document.getElementById("redSubmit").addEventListener("click", function () {
     }
 
     if (Number(redInput) === 18) {
+
         alert("Correct Answer!");
+
+        ropePosition += 5;
+        ropeMarker.style.left = ropePosition + "%";
+
     } else {
+
         alert("Wrong Answer!");
+
     }
+
+    redInput = "";
+    redAnswer.textContent = "0";
 
 });
