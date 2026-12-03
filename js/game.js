@@ -99,11 +99,20 @@ document.getElementById("blueSubmit").addEventListener("click", function () {
     }
 
     if (Number(blueInput) === 10) {
+
         alert("Correct Answer!");
+
+        ropePosition -= 5;
+        ropeMarker.style.left = ropePosition + "%";
+
     } else {
+
         alert("Wrong Answer!");
+
     }
 
+    blueInput = "";
+    blueAnswer.textContent = "0";
 });
 
 // CLEAR RED ANSWER
