@@ -20,7 +20,9 @@ let ropePosition = 50;
 
 function pullBlue() {
 
-    ropePosition = ropePosition - 5;
+    if (ropePosition > 5) {
+        ropePosition -= 5;
+    }
 
     ropeMarker.style.left = ropePosition + "%";
 
@@ -28,9 +30,12 @@ function pullBlue() {
 
 function pullRed() {
 
-    ropePosition = ropePosition + 5;
+    if (ropePosition < 95) {
+        ropePosition += 5;
+    }
 
     ropeMarker.style.left = ropePosition + "%";
+    checkWinner();
 
 }  
 
