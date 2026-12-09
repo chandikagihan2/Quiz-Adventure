@@ -5,25 +5,45 @@ let bluePower = 0;
 let redPower = 0;
 let gameOver = false;
 
-function pullBlue() {
+function updateGame() {
 
-    if (gameOver) return;
+    ropeMarker.style.left = ropePosition + "%";
 
-    if (ropePosition > 5) {
-        ropePosition -= 5;
-        bluePower++;
-    }
+    document.getElementById("bluePower").textContent = bluePower;
+    document.getElementById("redPower").textContent = redPower;
 
-    updateGame();
+    checkWinner();
 }
 
-function pullRed() {
+function checkWinner() {
+
+    if (ropePosition <= 5) {
+
+        gameOver = true;
+        alert("BLUE TEAM WINS!");
+
+    } else if (ropePosition >= 95) {
+
+        gameOver = true;
+        alert("RED TEAM WINS!");
+
+    }
+}
+
+function moveRope(team) {
 
     if (gameOver) return;
 
-    if (ropePosition < 95) {
-        ropePosition += 5;
+    if (team === "blue") {
+
+        ropePosition = Math.max(5, ropePosition - 5);
+        bluePower++;
+
+    } else if (team === "red") {
+
+        ropePosition = Math.min(95, ropePosition + 5);
         redPower++;
+
     }
 
     updateGame();
@@ -89,9 +109,10 @@ document.getElementById("blueClear").addEventListener("click", function () {
 
 });
 
-
 // SUBMIT BLUE ANSWER
 document.getElementById("blueSubmit").addEventListener("click", function () {
+
+    if (gameOver) return;
 
     if (blueInput === "") {
         alert("Please enter your answer!");
@@ -101,9 +122,7 @@ document.getElementById("blueSubmit").addEventListener("click", function () {
     if (Number(blueInput) === 10) {
 
         alert("Correct Answer!");
-
-        ropePosition -= 5;
-        ropeMarker.style.left = ropePosition + "%";
+        moveRope("blue");
 
     } else {
 
@@ -113,8 +132,8 @@ document.getElementById("blueSubmit").addEventListener("click", function () {
 
     blueInput = "";
     blueAnswer.textContent = "0";
-});
 
+});
 // CLEAR RED ANSWER
 document.getElementById("redClear").addEventListener("click", function () {
 
@@ -122,18 +141,11 @@ document.getElementById("redClear").addEventListener("click", function () {
     redAnswer.textContent = "0";
 
 });
-
-// CLEAR RED ANSWER
-document.getElementById("redClear").addEventListener("click", function () {
-
-    redInput = "";
-    redAnswer.textContent = "0";
-
-});
-
 
 // SUBMIT RED ANSWER
 document.getElementById("redSubmit").addEventListener("click", function () {
+
+    if (gameOver) return;
 
     if (redInput === "") {
         alert("Please enter your answer!");
@@ -143,9 +155,7 @@ document.getElementById("redSubmit").addEventListener("click", function () {
     if (Number(redInput) === 18) {
 
         alert("Correct Answer!");
-
-        ropePosition += 5;
-        ropeMarker.style.left = ropePosition + "%";
+        moveRope("red");
 
     } else {
 
@@ -157,3 +167,4 @@ document.getElementById("redSubmit").addEventListener("click", function () {
     redAnswer.textContent = "0";
 
 });
+
