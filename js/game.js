@@ -115,18 +115,12 @@ document.getElementById("blueSubmit").addEventListener("click", function () {
     if (gameOver) return;
 
     if (blueInput === "") {
-        alert("Please enter your answer!");
         return;
     }
 
     if (Number(blueInput) === 10) {
 
-        alert("Correct Answer!");
         moveRope("blue");
-
-    } else {
-
-        alert("Wrong Answer!");
 
     }
 
@@ -148,18 +142,12 @@ document.getElementById("redSubmit").addEventListener("click", function () {
     if (gameOver) return;
 
     if (redInput === "") {
-        alert("Please enter your answer!");
         return;
     }
 
     if (Number(redInput) === 18) {
 
-        alert("Correct Answer!");
         moveRope("red");
-
-    } else {
-
-        alert("Wrong Answer!");
 
     }
 
@@ -168,3 +156,41 @@ document.getElementById("redSubmit").addEventListener("click", function () {
 
 });
 
+// TIMER
+const savedGameSettings = JSON.parse(
+    localStorage.getItem("gameSettings") || "{}"
+);
+
+let timeLeft = Number(savedGameSettings.timer) || 30;
+let timerInterval;
+
+function startTimer() {
+
+    document.getElementById("gameTimer").textContent =
+        "00:" + String(timeLeft).padStart(2, "0");
+
+    timerInterval = setInterval(function () {
+
+        timeLeft--;
+
+        let minutes = Math.floor(timeLeft / 60);
+        let seconds = timeLeft % 60;
+
+        document.getElementById("gameTimer").textContent =
+            String(minutes).padStart(2, "0") + ":" +
+            String(seconds).padStart(2, "0");
+
+        if (timeLeft <= 0) {
+
+            clearInterval(timerInterval);
+
+            gameOver = true;
+
+        }
+
+    },
+        1000);
+
+}
+
+startTimer();
