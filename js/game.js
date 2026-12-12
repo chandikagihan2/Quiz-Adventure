@@ -49,24 +49,6 @@ function moveRope(team) {
     updateGame();
 }
 
-function updateGame() {
-
-    ropeMarker.style.left = ropePosition + "%";
-
-    document.getElementById("bluePower").textContent = bluePower;
-    document.getElementById("redPower").textContent = redPower;
-
-    if (ropePosition <= 5) {
-        gameOver = true;
-        alert("BLUE TEAM WINS!");
-    }
-
-    if (ropePosition >= 95) {
-        gameOver = true;
-        alert("RED TEAM WINS!");
-    }
-}
-
 // BLUE TEAM
 let blueInput = "";
 
@@ -75,6 +57,7 @@ const blueAnswer = document.getElementById("blueAnswer");
 document.querySelectorAll(".blue-panel [data-number]").forEach(button => {
 
     button.addEventListener("click", function () {
+        if (gameOver) return;
 
         blueInput += this.dataset.number;
 
