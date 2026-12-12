@@ -147,7 +147,7 @@ const savedGameSettings = JSON.parse(
     localStorage.getItem("gameSettings") || "{}"
 );
 
-let timeLeft = Number(savedGameSettings.timer) || 30;
+let timeLeft = (Number(savedGameSettings.timer) || 5) * 60;
 let timerInterval;
 
 function startTimer() {
