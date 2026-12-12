@@ -169,9 +169,16 @@ function startTimer() {
 
 
         if (timeLeft <= 0) {
-
             clearInterval(timerInterval);
             gameOver = true;
+
+            if (bluePower > redPower) {
+                alert("TIME UP! BLUE TEAM WINS!");
+            } else if (redPower > bluePower) {
+                alert("TIME UP! RED TEAM WINS!");
+            } else {
+                alert("TIME UP! IT'S A DRAW!");
+            }
         }
 
     },
