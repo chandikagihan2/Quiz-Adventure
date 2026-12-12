@@ -152,31 +152,27 @@ let timerInterval;
 
 function startTimer() {
 
-    document.getElementById("gameTimer").textContent =
-        "00:" + String(timeLeft).padStart(2, "0");
-
-    timerInterval = setInterval(function () {
-
-        timeLeft--;
-
-        let minutes = Math.floor(timeLeft / 60);
-        let seconds = timeLeft % 60;
+    function updateTimerDisplay() {
+        const minutes = Math.floor(timeLeft / 60);
+        const seconds = timeLeft % 60;
 
         document.getElementById("gameTimer").textContent =
             String(minutes).padStart(2, "0") + ":" +
             String(seconds).padStart(2, "0");
+    }
+
+    updateTimerDisplay();
+    timerInterval = setInterval(function () {
+        timeLeft--;
+
 
         if (timeLeft <= 0) {
 
             clearInterval(timerInterval);
-
             gameOver = true;
-
         }
 
     },
         1000);
-
 }
-
 startTimer();
