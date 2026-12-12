@@ -165,6 +165,8 @@ function startTimer() {
     timerInterval = setInterval(function () {
         timeLeft--;
 
+        updateTimerDisplay();
+
 
         if (timeLeft <= 0) {
 
