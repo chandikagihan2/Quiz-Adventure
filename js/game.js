@@ -87,6 +87,7 @@ document.querySelectorAll(".red-panel [data-number]").forEach(button => {
 
 // CLEAR BLUE ANSWER
 document.getElementById("blueClear").addEventListener("click", function () {
+    if (gameOver) return;
 
     blueInput = "";
     blueAnswer.textContent = "0";
@@ -114,6 +115,7 @@ document.getElementById("blueSubmit").addEventListener("click", function () {
 });
 // CLEAR RED ANSWER
 document.getElementById("redClear").addEventListener("click", function () {
+    if (gameOver) return;
 
     redInput = "";
     redAnswer.textContent = "0";
