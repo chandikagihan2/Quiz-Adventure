@@ -75,6 +75,7 @@ const redAnswer = document.getElementById("redAnswer");
 document.querySelectorAll(".red-panel [data-number]").forEach(button => {
 
     button.addEventListener("click", function () {
+        if (gameOver) return;
 
         redInput += this.dataset.number;
 
