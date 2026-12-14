@@ -1,10 +1,133 @@
+
 const ropeMarker = document.getElementById("ropeMarker");
+
+const savedGameSettings = JSON.parse(
+    localStorage.getItem("gameSettings") || "{}"
+);
+
+const selectedGrade = savedGameSettings.grade;
+
+const API_URL = "http://localhost:3000/api/questions";
 
 let ropePosition = 50;
 let bluePower = 0;
 let redPower = 0;
 let gameOver = false;
 
+let blueInput = "";
+let redInput = "";
+
+let blueCurrentQuestion = null;
+let redCurrentQuestion = null;
+
+let questions = [];
+let timeLeft = (Number(savedGameSettings.timer) || 5) * 60;
+let timerInterval;
+
+const blueAnswer = document.getElementById("blueAnswer");
+const redAnswer = document.getElementById("redAnswer");
+
+const blueQuestion = document.getElementById("blueQuestion");
+const redQuestion = document.getElementById("redQuestion");
+
+// LOAD QUESTIONS FROM DATABASE
+async function loadQuestions() {
+
+    try {
+
+        if (!selectedGrade) {
+            throw new Error("Grade not found. Please start the game again.");
+        }
+
+        const operations = [
+            "addition",
+            "subtraction",
+            "multiplication",
+            "division"
+        ];
+
+        const questionRequests = operations.map(operation => {
+
+            return fetch(
+                `${API_URL}?grade=${selectedGrade}&operation=${operation}`
+            );
+
+        });
+
+        const responses = await Promise.all(questionRequests);
+
+        for (const response of responses) {
+
+            if (!response.ok) {
+                throw new Error("Failed to load questions from API.");
+            }
+
+        }
+
+        const questionLists = await Promise.all(
+            responses.map(response => response.json())
+        );
+
+        questions = questionLists.flat();
+
+        if (questions.length === 0) {
+            throw new Error("No questions available for this grade.");
+        }
+
+        loadBlueQuestion();
+        loadRedQuestion();
+
+    } catch (error) {
+
+        console.error(error);
+
+        blueQuestion.textContent = "Failed to load questions";
+        redQuestion.textContent = "Failed to load questions";
+
+        alert(error.message);
+
+    }
+
+}
+
+// GET RANDOM QUESTION
+function getRandomQuestion() {
+
+    if (questions.length === 0) {
+        return null;
+    }
+
+    const randomIndex = Math.floor(
+        Math.random() * questions.length
+    );
+
+    return questions[randomIndex];
+
+}
+
+// LOAD BLUE QUESTION
+function loadBlueQuestion() {
+
+    blueCurrentQuestion = getRandomQuestion();
+
+    if (blueCurrentQuestion) {
+        blueQuestion.textContent = blueCurrentQuestion.question;
+    }
+
+}
+
+// LOAD RED QUESTION
+function loadRedQuestion() {
+
+    redCurrentQuestion = getRandomQuestion();
+
+    if (redCurrentQuestion) {
+        redQuestion.textContent = redCurrentQuestion.question;
+    }
+
+}
+
+// UPDATE GAME
 function updateGame() {
 
     ropeMarker.style.left = ropePosition + "%";
@@ -12,24 +135,35 @@ function updateGame() {
     document.getElementById("bluePower").textContent = bluePower;
     document.getElementById("redPower").textContent = redPower;
 
+    document.getElementById("blueMiddlePower").textContent = bluePower;
+    document.getElementById("redMiddlePower").textContent = redPower;
+
     checkWinner();
+
 }
 
+// CHECK WINNER
 function checkWinner() {
 
-    if (ropePosition <= 5) {
+    if (ropePosition <= 5 && !gameOver) {
 
         gameOver = true;
+        clearInterval(timerInterval);
+
         alert("BLUE TEAM WINS!");
 
-    } else if (ropePosition >= 95) {
+    } else if (ropePosition >= 95 && !gameOver) {
 
         gameOver = true;
+        clearInterval(timerInterval);
+
         alert("RED TEAM WINS!");
 
     }
+
 }
 
+// MOVE ROPE
 function moveRope(team) {
 
     if (gameOver) return;
@@ -47,17 +181,15 @@ function moveRope(team) {
     }
 
     updateGame();
+
 }
 
-// BLUE TEAM
-let blueInput = "";
-
-const blueAnswer = document.getElementById("blueAnswer");
-
+// BLUE NUMBER PAD
 document.querySelectorAll(".blue-panel [data-number]").forEach(button => {
 
     button.addEventListener("click", function () {
-        if (gameOver) return;
+
+        if (gameOver || !blueCurrentQuestion) return;
 
         blueInput += this.dataset.number;
 
@@ -67,15 +199,12 @@ document.querySelectorAll(".blue-panel [data-number]").forEach(button => {
 
 });
 
-// RED TEAM
-let redInput = "";
-
-const redAnswer = document.getElementById("redAnswer");
-
+// RED NUMBER PAD
 document.querySelectorAll(".red-panel [data-number]").forEach(button => {
 
     button.addEventListener("click", function () {
-        if (gameOver) return;
+
+        if (gameOver || !redCurrentQuestion) return;
 
         redInput += this.dataset.number;
 
@@ -87,6 +216,7 @@ document.querySelectorAll(".red-panel [data-number]").forEach(button => {
 
 // CLEAR BLUE ANSWER
 document.getElementById("blueClear").addEventListener("click", function () {
+
     if (gameOver) return;
 
     blueInput = "";
@@ -97,15 +227,17 @@ document.getElementById("blueClear").addEventListener("click", function () {
 // SUBMIT BLUE ANSWER
 document.getElementById("blueSubmit").addEventListener("click", function () {
 
-    if (gameOver) return;
-
-    if (blueInput === "") {
+    if (gameOver || !blueCurrentQuestion || blueInput === "") {
         return;
     }
 
-    if (Number(blueInput) === 10) {
+    if (Number(blueInput) === Number(blueCurrentQuestion.correct_answer)) {
 
         moveRope("blue");
+
+        if (!gameOver) {
+            loadBlueQuestion();
+        }
 
     }
 
@@ -113,8 +245,10 @@ document.getElementById("blueSubmit").addEventListener("click", function () {
     blueAnswer.textContent = "0";
 
 });
+
 // CLEAR RED ANSWER
 document.getElementById("redClear").addEventListener("click", function () {
+
     if (gameOver) return;
 
     redInput = "";
@@ -125,15 +259,17 @@ document.getElementById("redClear").addEventListener("click", function () {
 // SUBMIT RED ANSWER
 document.getElementById("redSubmit").addEventListener("click", function () {
 
-    if (gameOver) return;
-
-    if (redInput === "") {
+    if (gameOver || !redCurrentQuestion || redInput === "") {
         return;
     }
 
-    if (Number(redInput) === 18) {
+    if (Number(redInput) === Number(redCurrentQuestion.correct_answer)) {
 
         moveRope("red");
+
+        if (!gameOver) {
+            loadRedQuestion();
+        }
 
     }
 
@@ -143,45 +279,66 @@ document.getElementById("redSubmit").addEventListener("click", function () {
 });
 
 // TIMER
-const savedGameSettings = JSON.parse(
-    localStorage.getItem("gameSettings") || "{}"
-);
-
-let timeLeft = (Number(savedGameSettings.timer) || 5) * 60;
-let timerInterval;
-
 function startTimer() {
 
     function updateTimerDisplay() {
+
         const minutes = Math.floor(timeLeft / 60);
         const seconds = timeLeft % 60;
 
         document.getElementById("gameTimer").textContent =
             String(minutes).padStart(2, "0") + ":" +
             String(seconds).padStart(2, "0");
+
     }
 
     updateTimerDisplay();
+
     timerInterval = setInterval(function () {
+
+        if (gameOver) {
+            clearInterval(timerInterval);
+            return;
+        }
+
         timeLeft--;
 
         updateTimerDisplay();
 
-
         if (timeLeft <= 0) {
+
             clearInterval(timerInterval);
             gameOver = true;
 
             if (bluePower > redPower) {
+
                 alert("TIME UP! BLUE TEAM WINS!");
+
             } else if (redPower > bluePower) {
+
                 alert("TIME UP! RED TEAM WINS!");
+
             } else {
+
                 alert("TIME UP! IT'S A DRAW!");
+
             }
+
         }
 
-    },
-        1000);
+    }, 1000);
+
 }
-startTimer();
+
+// START GAME
+async function startGame() {
+
+    await loadQuestions();
+
+    if (questions.length > 0) {
+        startTimer();
+    }
+
+}
+
+startGame();
