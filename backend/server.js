@@ -34,11 +34,12 @@ app.get("/api/questions", async (req, res) => {
     try {
         const grade = req.query.grade;
 
-        const [rows] = await db.query(
-            "SELECT * FROM questions WHERE grade = ?",
-            [grade]
-        );
+        const operation = req.query.operation;
 
+        const [rows] = await db.query(
+            "SELECT * FROM questions WHERE grade = ? AND operation = ?",
+            [grade, operation]
+        );
         res.json(rows);
 
     } catch (error) {
