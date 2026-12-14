@@ -226,6 +226,124 @@ body {
     color: #475569;
 }
 
+/* WINNER CELEBRATION */
+
+.winner-celebration {
+    position: fixed;
+    inset: 0;
+    z-index: 950;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    background: radial-gradient(
+        circle at center,
+        rgba(30, 41, 59, 0.96),
+        rgba(2, 6, 23, 0.98)
+    );
+}
+
+.winner-celebration.d-none {
+    display: none;
+}
+
+.celebration-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    padding: 25px;
+    opacity: 0;
+    transform: scale(0.5);
+}
+
+.celebration-show .celebration-content {
+    animation: celebrationPop 0.65s cubic-bezier(.17,.89,.32,1.49) forwards;
+}
+
+.celebration-trophy {
+    font-size: clamp(90px, 18vw, 150px);
+    line-height: 1.2;
+    filter: drop-shadow(0 0 25px rgba(250, 204, 21, 0.65));
+    animation: trophyBounce 1s ease-in-out infinite alternate;
+}
+
+.celebration-content h1 {
+    color: white;
+    font-size: clamp(35px, 7vw, 68px);
+    font-weight: 900;
+    text-shadow: 0 5px 20px rgba(0, 0, 0, 0.4);
+    margin: 15px 0;
+}
+
+.celebration-content p {
+    color: white;
+    font-size: clamp(15px, 3vw, 23px);
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.celebration-stars {
+    color: #facc15;
+    font-size: 30px;
+    letter-spacing: 8px;
+    animation: starsGlow 1s ease-in-out infinite alternate;
+}
+
+.confetti-container {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.confetti-piece {
+    position: absolute;
+    top: -20px;
+    width: 10px;
+    height: 18px;
+    opacity: 0.95;
+    border-radius: 2px;
+    animation-name: confettiFall;
+    animation-timing-function: linear;
+    animation-fill-mode: forwards;
+}
+
+@keyframes celebrationPop {
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes trophyBounce {
+    from {
+        transform: translateY(0) rotate(-5deg);
+    }
+
+    to {
+        transform: translateY(-18px) rotate(5deg);
+    }
+}
+
+@keyframes starsGlow {
+    from {
+        opacity: 0.55;
+        transform: scale(0.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1.08);
+    }
+}
+
+@keyframes confettiFall {
+    to {
+        top: 110%;
+        transform: translateY(0) rotate(900deg);
+    }
+}
+
 /* GAME FINISHED SCREEN */
 
 .finished-screen {
