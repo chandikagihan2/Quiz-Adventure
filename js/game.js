@@ -9,9 +9,23 @@ const selectedGrade = savedGameSettings.grade;
 
 const API_URL = "http://localhost:3000/api/questions";
 
-let ropePosition = 50;
+const ROUND_TIME = (Number(savedGameSettings.timer) || 5) * 60;
+const MAX_ROUNDS = 3;
+
+let roundNumber = 1;
+
 let bluePower = 0;
 let redPower = 0;
+
+let blueRoundWins = 0;
+let redRoundWins = 0;
+
+let totalBluePower = 0;
+let totalRedPower = 0;
+
+let roundResults = [];
+
+let ropePosition = 50;
 let gameOver = false;
 
 let blueInput = "";
@@ -21,7 +35,8 @@ let blueCurrentQuestion = null;
 let redCurrentQuestion = null;
 
 let questions = [];
-let timeLeft = (Number(savedGameSettings.timer) || 5) * 60;
+
+let timeLeft = ROUND_TIME;
 let timerInterval;
 
 const blueAnswer = document.getElementById("blueAnswer");
@@ -33,10 +48,13 @@ const redQuestion = document.getElementById("redQuestion");
 let blueResultTimeout;
 let redResultTimeout;
 
+let roundTransitionTimeout;
+
 // SHOW ANSWER RESULT
 function showAnswerResult(team, isCorrect) {
 
     const answerDisplay = team === "blue" ? blueAnswer : redAnswer;
+
     const message = isCorrect ? "CORRECT ANSWER!" : "WRONG ANSWER!";
 
     const color = isCorrect ? "#198754" : "#dc3545";
@@ -49,6 +67,8 @@ function showAnswerResult(team, isCorrect) {
     answerDisplay.style.color = color;
 
     const timeout = setTimeout(function () {
+
+        if (gameOver) return;
 
         answerDisplay.textContent = "0";
         answerDisplay.style.color = "";
@@ -63,7 +83,7 @@ function showAnswerResult(team, isCorrect) {
 
 }
 
-// LOAD QUESTIONS FROM DATABASE
+// LOAD QUESTIONS
 async function loadQuestions() {
 
     try {
@@ -107,8 +127,7 @@ async function loadQuestions() {
             throw new Error("No questions available for this grade.");
         }
 
-        loadBlueQuestion();
-        loadRedQuestion();
+        startRound();
 
     } catch (error) {
 
@@ -171,28 +190,10 @@ function updateGame() {
     document.getElementById("blueMiddlePower").textContent = bluePower;
     document.getElementById("redMiddlePower").textContent = redPower;
 
+    document.getElementById("blueRoundWins").textContent = blueRoundWins;
+    document.getElementById("redRoundWins").textContent = redRoundWins;
+
     checkWinner();
-
-}
-
-// CHECK WINNER
-function checkWinner() {
-
-    if (ropePosition <= 5 && !gameOver) {
-
-        gameOver = true;
-        clearInterval(timerInterval);
-
-        alert("BLUE TEAM WINS!");
-
-    } else if (ropePosition >= 95 && !gameOver) {
-
-        gameOver = true;
-        clearInterval(timerInterval);
-
-        alert("RED TEAM WINS!");
-
-    }
 
 }
 
@@ -214,6 +215,275 @@ function moveRope(team) {
     }
 
     updateGame();
+
+}
+
+// CHECK ROPE WINNER
+function checkWinner() {
+
+    if (gameOver) return;
+
+    if (ropePosition <= 5) {
+
+        finishRound("blue");
+
+    } else if (ropePosition >= 95) {
+
+        finishRound("red");
+
+    }
+
+}
+
+// START ROUND
+function startRound() {
+
+    gameOver = false;
+
+    bluePower = 0;
+    redPower = 0;
+
+    ropePosition = 50;
+
+    blueInput = "";
+    redInput = "";
+
+    blueAnswer.textContent = "0";
+    redAnswer.textContent = "0";
+
+    blueAnswer.style.color = "";
+    redAnswer.style.color = "";
+
+    clearTimeout(blueResultTimeout);
+    clearTimeout(redResultTimeout);
+
+    timeLeft = ROUND_TIME;
+
+    document.getElementById("roundLabel").textContent =
+        `ROUND ${roundNumber} / ${MAX_ROUNDS}`;
+
+    document.getElementById("roundStatus").textContent =
+        "LET THE GAME BEGIN!";
+
+    updateGame();
+
+    loadBlueQuestion();
+    loadRedQuestion();
+
+    startTimer();
+
+}
+
+// FINISH ROUND
+function finishRound(winner) {
+
+    if (gameOver) return;
+
+    gameOver = true;
+
+    clearInterval(timerInterval);
+
+    clearTimeout(blueResultTimeout);
+    clearTimeout(redResultTimeout);
+
+    totalBluePower += bluePower;
+    totalRedPower += redPower;
+
+    if (winner === null) {
+
+        if (bluePower > redPower) {
+            winner = "blue";
+        } else if (redPower > bluePower) {
+            winner = "red";
+        }
+
+    }
+
+    if (winner === "blue") {
+
+        blueRoundWins++;
+
+    } else if (winner === "red") {
+
+        redRoundWins++;
+
+    }
+
+    roundResults.push({
+        round: roundNumber,
+        bluePower: bluePower,
+        redPower: redPower,
+        winner: winner
+    });
+
+    document.getElementById("blueRoundWins").textContent = blueRoundWins;
+    document.getElementById("redRoundWins").textContent = redRoundWins;
+
+    if (winner === "blue") {
+
+        document.getElementById("roundStatus").textContent =
+            "TEAM A WINS ROUND " + roundNumber + "!";
+
+    } else if (winner === "red") {
+
+        document.getElementById("roundStatus").textContent =
+            "TEAM B WINS ROUND " + roundNumber + "!";
+
+    } else {
+
+        document.getElementById("roundStatus").textContent =
+            "ROUND " + roundNumber + " IS A DRAW!";
+
+    }
+
+    roundTransitionTimeout = setTimeout(function () {
+
+        if (blueRoundWins === 2 || redRoundWins === 2 || roundNumber === MAX_ROUNDS) {
+
+            finishGame();
+
+        } else {
+
+            roundNumber++;
+
+            startRound();
+
+        }
+
+    }, 2000);
+
+}
+
+// START TIMER
+function startTimer() {
+
+    function updateTimerDisplay() {
+
+        const minutes = Math.floor(timeLeft / 60);
+        const seconds = timeLeft % 60;
+
+        document.getElementById("gameTimer").textContent =
+            String(minutes).padStart(2, "0") + ":" +
+            String(seconds).padStart(2, "0");
+
+    }
+
+    updateTimerDisplay();
+
+    timerInterval = setInterval(function () {
+
+        if (gameOver) {
+            clearInterval(timerInterval);
+            return;
+        }
+
+        timeLeft--;
+
+        updateTimerDisplay();
+
+        if (timeLeft <= 0) {
+
+            clearInterval(timerInterval);
+
+            finishRound(null);
+
+        }
+
+    }, 1000);
+
+}
+
+// FINISH GAME
+function finishGame() {
+
+    gameOver = true;
+
+    clearInterval(timerInterval);
+
+    clearTimeout(roundTransitionTimeout);
+
+    const finishedScreen = document.getElementById("finishedScreen");
+
+    const winnerTitle = document.getElementById("winnerTitle");
+    const winnerMessage = document.getElementById("winnerMessage");
+    const winnerIcon = document.getElementById("winnerIcon");
+
+    if (blueRoundWins > redRoundWins) {
+
+        winnerTitle.textContent = "TEAM A WINS!";
+        winnerMessage.textContent = "Congratulations Team A!";
+        winnerIcon.textContent = "🏆";
+
+    } else if (redRoundWins > blueRoundWins) {
+
+        winnerTitle.textContent = "TEAM B WINS!";
+        winnerMessage.textContent = "Congratulations Team B!";
+        winnerIcon.textContent = "🏆";
+
+    } else {
+
+        winnerTitle.textContent = "IT'S A DRAW!";
+        winnerMessage.textContent = "Both teams played well!";
+        winnerIcon.textContent = "🤝";
+
+    }
+
+    document.getElementById("finalBlueWins").textContent = blueRoundWins;
+    document.getElementById("finalRedWins").textContent = redRoundWins;
+
+    document.getElementById("finalBluePower").textContent = totalBluePower;
+    document.getElementById("finalRedPower").textContent = totalRedPower;
+
+    createScoreboard();
+
+    finishedScreen.classList.remove("d-none");
+
+}
+
+// CREATE SCOREBOARD
+function createScoreboard() {
+
+    const scoreboardBody = document.getElementById("scoreboardBody");
+
+    scoreboardBody.innerHTML = "";
+
+    roundResults.forEach(result => {
+
+        const row = document.createElement("tr");
+
+        const roundCell = document.createElement("td");
+        const blueCell = document.createElement("td");
+        const redCell = document.createElement("td");
+        const winnerCell = document.createElement("td");
+
+        roundCell.textContent = "Round " + result.round;
+        blueCell.textContent = result.bluePower;
+        redCell.textContent = result.redPower;
+
+        if (result.winner === "blue") {
+
+            winnerCell.textContent = "TEAM A";
+            winnerCell.style.color = "#0284c7";
+
+        } else if (result.winner === "red") {
+
+            winnerCell.textContent = "TEAM B";
+            winnerCell.style.color = "#ef4444";
+
+        } else {
+
+            winnerCell.textContent = "DRAW";
+
+        }
+
+        row.appendChild(roundCell);
+        row.appendChild(blueCell);
+        row.appendChild(redCell);
+        row.appendChild(winnerCell);
+
+        scoreboardBody.appendChild(row);
+
+    });
 
 }
 
@@ -319,67 +589,19 @@ document.getElementById("redSubmit").addEventListener("click", function () {
 
 });
 
-// TIMER
-function startTimer() {
+// PLAY AGAIN
+document.getElementById("playAgainButton").addEventListener("click", function () {
 
-    function updateTimerDisplay() {
+    window.location.reload();
 
-        const minutes = Math.floor(timeLeft / 60);
-        const seconds = timeLeft % 60;
+});
 
-        document.getElementById("gameTimer").textContent =
-            String(minutes).padStart(2, "0") + ":" +
-            String(seconds).padStart(2, "0");
+// HOME
+document.getElementById("homeButton").addEventListener("click", function () {
 
-    }
+    window.location.href = "index.html";
 
-    updateTimerDisplay();
-
-    timerInterval = setInterval(function () {
-
-        if (gameOver) {
-            clearInterval(timerInterval);
-            return;
-        }
-
-        timeLeft--;
-
-        updateTimerDisplay();
-
-        if (timeLeft <= 0) {
-
-            clearInterval(timerInterval);
-            gameOver = true;
-
-            if (bluePower > redPower) {
-
-                alert("TIME UP! BLUE TEAM WINS!");
-
-            } else if (redPower > bluePower) {
-
-                alert("TIME UP! RED TEAM WINS!");
-
-            } else {
-
-                alert("TIME UP! IT'S A DRAW!");
-
-            }
-
-        }
-
-    }, 1000);
-
-}
+});
 
 // START GAME
-async function startGame() {
-
-    await loadQuestions();
-
-    if (questions.length > 0) {
-        startTimer();
-    }
-
-}
-
-startGame();
+loadQuestions();
