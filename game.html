@@ -14,9 +14,8 @@
 
 <body>
 
-    <div class="game-container">
+    <div class="game-container" id="gameContainer">
 
-        <!-- BLUE TEAM -->
         <div class="team-panel blue-panel">
 
             <div class="team-header">
@@ -28,9 +27,7 @@
                 <h2 id="blueQuestion">Loading...</h2>
             </div>
 
-            <div class="answer-display" id="blueAnswer">
-                0
-            </div>
+            <div class="answer-display" id="blueAnswer">0</div>
 
             <div class="number-pad blue-number-pad">
 
@@ -54,8 +51,15 @@
 
         </div>
 
-        <!-- MIDDLE AREA -->
         <div class="middle-panel">
+
+            <div class="round-info">
+                <span id="roundLabel">ROUND 1 / 3</span>
+                <div class="round-wins">
+                    <span>TEAM A: <strong id="blueRoundWins">0</strong></span>
+                    <span>TEAM B: <strong id="redRoundWins">0</strong></span>
+                </div>
+            </div>
 
             <div class="middle-header">
 
@@ -80,20 +84,21 @@
                 <div class="center-line"></div>
 
                 <div class="rope">
-
                     <div class="rope-line"></div>
 
                     <div class="rope-knot" id="ropeMarker">
                         🎀
                     </div>
-
                 </div>
 
             </div>
 
+            <div class="round-status" id="roundStatus">
+                LET THE GAME BEGIN!
+            </div>
+
         </div>
 
-        <!-- RED TEAM -->
         <div class="team-panel red-panel">
 
             <div class="team-header">
@@ -105,9 +110,7 @@
                 <h2 id="redQuestion">Loading...</h2>
             </div>
 
-            <div class="answer-display" id="redAnswer">
-                0
-            </div>
+            <div class="answer-display" id="redAnswer">0</div>
 
             <div class="number-pad red-number-pad">
 
@@ -126,6 +129,68 @@
                 <button class="wrong-btn" id="redClear">✖</button>
                 <button data-number="0">0</button>
                 <button class="correct-btn" id="redSubmit">✔</button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- GAME FINISHED SCREEN -->
+    <div class="finished-screen d-none" id="finishedScreen">
+
+        <div class="finished-card">
+
+            <div class="winner-icon" id="winnerIcon">🏆</div>
+
+            <h1 id="winnerTitle">GAME FINISHED!</h1>
+
+            <p id="winnerMessage">Congratulations!</p>
+
+            <div class="final-scores">
+
+                <div class="final-team blue-final">
+                    <span>TEAM A</span>
+                    <strong id="finalBlueWins">0</strong>
+                    <small>ROUND WINS</small>
+                    <p>Total Power: <b id="finalBluePower">0</b></p>
+                </div>
+
+                <div class="final-team red-final">
+                    <span>TEAM B</span>
+                    <strong id="finalRedWins">0</strong>
+                    <small>ROUND WINS</small>
+                    <p>Total Power: <b id="finalRedPower">0</b></p>
+                </div>
+
+            </div>
+
+            <h4>ROUND SCOREBOARD</h4>
+
+            <div class="table-responsive">
+                <table class="table scoreboard-table">
+                    <thead>
+                        <tr>
+                            <th>Round</th>
+                            <th>Team A</th>
+                            <th>Team B</th>
+                            <th>Winner</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="scoreboardBody"></tbody>
+                </table>
+            </div>
+
+            <div class="finished-buttons">
+
+                <button id="playAgainButton">
+                    PLAY AGAIN
+                </button>
+
+                <button id="homeButton">
+                    HOME
+                </button>
 
             </div>
 
