@@ -30,23 +30,18 @@
             <div class="answer-display" id="blueAnswer">0</div>
 
             <div class="number-pad blue-number-pad">
-
                 <button data-number="1">1</button>
                 <button data-number="2">2</button>
                 <button data-number="3">3</button>
-
                 <button data-number="4">4</button>
                 <button data-number="5">5</button>
                 <button data-number="6">6</button>
-
                 <button data-number="7">7</button>
                 <button data-number="8">8</button>
                 <button data-number="9">9</button>
-
                 <button class="wrong-btn" id="blueClear">✖</button>
                 <button data-number="0">0</button>
                 <button class="correct-btn" id="blueSubmit">✔</button>
-
             </div>
 
         </div>
@@ -55,6 +50,7 @@
 
             <div class="round-info">
                 <span id="roundLabel">ROUND 1 / 3</span>
+
                 <div class="round-wins">
                     <span>TEAM A: <strong id="blueRoundWins">0</strong></span>
                     <span>TEAM B: <strong id="redRoundWins">0</strong></span>
@@ -113,23 +109,43 @@
             <div class="answer-display" id="redAnswer">0</div>
 
             <div class="number-pad red-number-pad">
-
                 <button data-number="1">1</button>
                 <button data-number="2">2</button>
                 <button data-number="3">3</button>
-
                 <button data-number="4">4</button>
                 <button data-number="5">5</button>
                 <button data-number="6">6</button>
-
                 <button data-number="7">7</button>
                 <button data-number="8">8</button>
                 <button data-number="9">9</button>
-
                 <button class="wrong-btn" id="redClear">✖</button>
                 <button data-number="0">0</button>
                 <button class="correct-btn" id="redSubmit">✔</button>
+            </div>
 
+        </div>
+
+    </div>
+
+    <!-- WINNER CELEBRATION -->
+    <div class="winner-celebration d-none" id="winnerCelebration">
+
+        <div class="confetti-container" id="confettiContainer"></div>
+
+        <div class="celebration-content">
+
+            <div class="celebration-trophy" id="celebrationTrophy">
+                🏆
+            </div>
+
+            <h1 id="celebrationTitle">TEAM A WINS!</h1>
+
+            <p id="celebrationSubtitle">
+                GET READY FOR THE NEXT ROUND!
+            </p>
+
+            <div class="celebration-stars">
+                ★ ✦ ★ ✦ ★
             </div>
 
         </div>
@@ -168,7 +184,9 @@
             <h4>ROUND SCOREBOARD</h4>
 
             <div class="table-responsive">
+
                 <table class="table scoreboard-table">
+
                     <thead>
                         <tr>
                             <th>Round</th>
@@ -179,7 +197,9 @@
                     </thead>
 
                     <tbody id="scoreboardBody"></tbody>
+
                 </table>
+
             </div>
 
             <div class="finished-buttons">
