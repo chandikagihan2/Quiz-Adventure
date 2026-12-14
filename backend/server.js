@@ -30,6 +30,23 @@ app.get("/api/db-test", async (req, res) => {
     }
 });
 
+app.get("/api/questions", async (req, res) => {
+    try {
+        const [rows] = await db.query(
+            "SELECT * FROM questions"
+        );
+
+        res.json(rows);
+
+    } catch (error) {
+        console.error(error);
+
+        res.status(500).json({
+            message: "Failed to fetch questions"
+        });
+    }
+});
+
 app.listen(PORT, () => {
     console.log(`Server running on port ${PORT}`);
 });
