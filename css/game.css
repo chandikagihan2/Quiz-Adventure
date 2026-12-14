@@ -3,9 +3,8 @@ body {
     background-color: #eef2f8;
     font-family: Arial, sans-serif;
     min-height: 100vh;
+    margin: 0;
 }
-
-/* MAIN LAYOUT */
 
 .game-container {
     display: grid;
@@ -15,8 +14,6 @@ body {
     min-height: 100vh;
     align-items: start;
 }
-
-/* TEAM PANEL */
 
 .team-panel {
     background-color: white;
@@ -32,8 +29,6 @@ body {
 .red-panel {
     border-top: 5px solid #ef4444;
 }
-
-/* TEAM HEADER */
 
 .team-header {
     display: flex;
@@ -59,8 +54,6 @@ body {
     padding: 5px 10px;
 }
 
-/* QUESTION */
-
 .question-box {
     text-align: center;
     padding: 15px 5px;
@@ -76,8 +69,6 @@ body {
     color: #ef4444;
 }
 
-/* ANSWER DISPLAY */
-
 .answer-display {
     margin: 0 10px 10px;
     padding: 10px;
@@ -89,8 +80,6 @@ body {
     border-radius: 12px;
     background-color: #f8fafc;
 }
-
-/* NUMBER PAD */
 
 .number-pad {
     display: grid;
@@ -114,8 +103,6 @@ body {
     background-color: #e0f2fe;
 }
 
-/* WRONG / CORRECT */
-
 .number-pad .wrong-btn {
     background-color: #ef4444;
     color: white;
@@ -128,13 +115,42 @@ body {
     border: none;
 }
 
-/* MIDDLE PANEL */
-
 .middle-panel {
     background-color: white;
     border-radius: 20px;
     min-height: 450px;
     padding: 15px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+}
+
+.round-info {
+    text-align: center;
+    background-color: #eff6ff;
+    border-radius: 12px;
+    padding: 10px;
+    margin-bottom: 15px;
+}
+
+.round-info > span {
+    font-size: 20px;
+    font-weight: bold;
+    color: #0f172a;
+}
+
+.round-wins {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-top: 5px;
+    font-size: 13px;
+}
+
+.round-wins span:first-child {
+    color: #0284c7;
+}
+
+.round-wins span:last-child {
+    color: #ef4444;
 }
 
 .middle-header {
@@ -161,39 +177,6 @@ body {
     font-weight: bold;
 }
 
-/* TUG AREA */
-
-.tug-area {
-    position: relative;
-    height: 350px;
-    margin-top: 20px;
-    background-color: #f0f9ff;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    border-radius: 15px;
-}
-
-.center-line {
-    position: absolute;
-    height: 100%;
-    border-left: 2px dashed #cbd5e1;
-}
-
-.tug-placeholder {
-    font-size: 60px;
-    z-index: 1;
-}
-
-/* RESPONSIVE */
-
-@media (max-width: 900px) {
-
-    .game-container {
-        grid-template-columns: 1fr;
-    }
-
-}
 .tug-area {
     position: relative;
     height: 350px;
@@ -233,4 +216,173 @@ body {
     transform: translateX(-50%);
     font-size: 35px;
     transition: left 0.5s ease;
+}
+
+.round-status {
+    text-align: center;
+    margin-top: 15px;
+    font-size: 15px;
+    font-weight: bold;
+    color: #475569;
+}
+
+/* GAME FINISHED SCREEN */
+
+.finished-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background: rgba(15, 23, 42, 0.92);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    overflow-y: auto;
+}
+
+.finished-screen.d-none {
+    display: none;
+}
+
+.finished-card {
+    background: white;
+    width: 100%;
+    max-width: 650px;
+    padding: 30px;
+    border-radius: 25px;
+    text-align: center;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+}
+
+.winner-icon {
+    font-size: 65px;
+    margin-bottom: 10px;
+}
+
+.finished-card h1 {
+    font-size: 32px;
+    font-weight: 800;
+    color: #0f172a;
+}
+
+.finished-card > p {
+    color: #64748b;
+    font-size: 16px;
+}
+
+.final-scores {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin: 25px 0;
+}
+
+.final-team {
+    padding: 18px 10px;
+    border-radius: 15px;
+    color: white;
+}
+
+.blue-final {
+    background-color: #0284c7;
+}
+
+.red-final {
+    background-color: #ef4444;
+}
+
+.final-team span,
+.final-team small {
+    display: block;
+    font-weight: bold;
+}
+
+.final-team strong {
+    display: block;
+    font-size: 40px;
+    margin: 5px 0;
+}
+
+.final-team p {
+    margin: 10px 0 0;
+    font-size: 13px;
+}
+
+.finished-card h4 {
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.scoreboard-table th,
+.scoreboard-table td {
+    text-align: center;
+    vertical-align: middle;
+    font-size: 14px;
+}
+
+.finished-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.finished-buttons button {
+    border: none;
+    border-radius: 12px;
+    padding: 12px 25px;
+    font-weight: bold;
+    color: white;
+    cursor: pointer;
+}
+
+#playAgainButton {
+    background-color: #0284c7;
+}
+
+#homeButton {
+    background-color: #0f172a;
+}
+
+.finished-buttons button:hover {
+    opacity: 0.85;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+
+    .game-container {
+        grid-template-columns: 1fr;
+    }
+
+    .middle-panel {
+        grid-row: 1;
+    }
+
+}
+
+@media (max-width: 500px) {
+
+    .finished-card {
+        padding: 20px 12px;
+    }
+
+    .finished-card h1 {
+        font-size: 25px;
+    }
+
+    .final-team strong {
+        font-size: 32px;
+    }
+
+    .finished-buttons {
+        flex-direction: column;
+    }
+
+    .finished-buttons button {
+        width: 100%;
+    }
+
 }
