@@ -1,19 +1,27 @@
 
 const express = require("express");
+const cors = require("cors");
 const db = require("./db");
 
 const app = express();
 
 const PORT = 3000;
 
+app.use(cors());
+app.use(express.json());
+
 app.get("/api/test", (req, res) => {
+
     res.json({
         message: "Quiz Adventure API is working!"
     });
+
 });
 
 app.get("/api/db-test", async (req, res) => {
+
     try {
+
         const [rows] = await db.query("SELECT 1 AS result");
 
         res.json({
@@ -22,35 +30,45 @@ app.get("/api/db-test", async (req, res) => {
         });
 
     } catch (error) {
+
         console.error(error);
 
         res.status(500).json({
             message: "Database connection failed"
         });
+
     }
+
 });
 
 app.get("/api/questions", async (req, res) => {
-    try {
-        const grade = req.query.grade;
 
+    try {
+
+        const grade = req.query.grade;
         const operation = req.query.operation;
 
         const [rows] = await db.query(
             "SELECT * FROM questions WHERE grade = ? AND operation = ?",
             [grade, operation]
         );
+
         res.json(rows);
 
     } catch (error) {
+
         console.error(error);
 
         res.status(500).json({
             message: "Failed to fetch questions"
         });
+
     }
+
 });
 
 app.listen(PORT, () => {
+
     console.log(`Server running on port ${PORT}`);
+
 });
