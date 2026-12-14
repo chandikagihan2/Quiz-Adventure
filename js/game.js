@@ -30,6 +30,39 @@ const redAnswer = document.getElementById("redAnswer");
 const blueQuestion = document.getElementById("blueQuestion");
 const redQuestion = document.getElementById("redQuestion");
 
+let blueResultTimeout;
+let redResultTimeout;
+
+// SHOW ANSWER RESULT
+function showAnswerResult(team, isCorrect) {
+
+    const answerDisplay = team === "blue" ? blueAnswer : redAnswer;
+    const message = isCorrect ? "CORRECT ANSWER!" : "WRONG ANSWER!";
+
+    const color = isCorrect ? "#198754" : "#dc3545";
+
+    clearTimeout(
+        team === "blue" ? blueResultTimeout : redResultTimeout
+    );
+
+    answerDisplay.textContent = message;
+    answerDisplay.style.color = color;
+
+    const timeout = setTimeout(function () {
+
+        answerDisplay.textContent = "0";
+        answerDisplay.style.color = "";
+
+    }, 1000);
+
+    if (team === "blue") {
+        blueResultTimeout = timeout;
+    } else {
+        redResultTimeout = timeout;
+    }
+
+}
+
 // LOAD QUESTIONS FROM DATABASE
 async function loadQuestions() {
 
@@ -231,7 +264,12 @@ document.getElementById("blueSubmit").addEventListener("click", function () {
         return;
     }
 
-    if (Number(blueInput) === Number(blueCurrentQuestion.correct_answer)) {
+    const isCorrect =
+        Number(blueInput) === Number(blueCurrentQuestion.correct_answer);
+
+    showAnswerResult("blue", isCorrect);
+
+    if (isCorrect) {
 
         moveRope("blue");
 
@@ -242,7 +280,6 @@ document.getElementById("blueSubmit").addEventListener("click", function () {
     }
 
     blueInput = "";
-    blueAnswer.textContent = "0";
 
 });
 
@@ -263,7 +300,12 @@ document.getElementById("redSubmit").addEventListener("click", function () {
         return;
     }
 
-    if (Number(redInput) === Number(redCurrentQuestion.correct_answer)) {
+    const isCorrect =
+        Number(redInput) === Number(redCurrentQuestion.correct_answer);
+
+    showAnswerResult("red", isCorrect);
+
+    if (isCorrect) {
 
         moveRope("red");
 
@@ -274,7 +316,6 @@ document.getElementById("redSubmit").addEventListener("click", function () {
     }
 
     redInput = "";
-    redAnswer.textContent = "0";
 
 });
 
