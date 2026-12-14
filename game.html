@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -24,7 +25,7 @@
             </div>
 
             <div class="question-box">
-                <h2>5 + 5 = ?</h2>
+                <h2 id="blueQuestion">Loading...</h2>
             </div>
 
             <div class="answer-display" id="blueAnswer">
@@ -53,7 +54,6 @@
 
         </div>
 
-
         <!-- MIDDLE AREA -->
         <div class="middle-panel">
 
@@ -61,16 +61,16 @@
 
                 <div class="team-info">
                     <small>TEAM A</small>
-                    <h6>0</h6>
+                    <h6 id="blueMiddlePower">0</h6>
                 </div>
 
                 <div class="timer">
                     ⏱ <span id="gameTimer">00:30</span>
                 </div>
-                
+
                 <div class="team-info">
                     <small>TEAM B</small>
-                    <h6>0</h6>
+                    <h6 id="redMiddlePower">0</h6>
                 </div>
 
             </div>
@@ -93,7 +93,6 @@
 
         </div>
 
-
         <!-- RED TEAM -->
         <div class="team-panel red-panel">
 
@@ -103,7 +102,7 @@
             </div>
 
             <div class="question-box">
-                <h2>9 + 9 = ?</h2>
+                <h2 id="redQuestion">Loading...</h2>
             </div>
 
             <div class="answer-display" id="redAnswer">
@@ -134,9 +133,7 @@
 
     </div>
 
-
     <script src="js/game.js"></script>
 
 </body>
-
 </html>
