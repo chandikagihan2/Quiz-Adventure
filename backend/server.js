@@ -32,8 +32,11 @@ app.get("/api/db-test", async (req, res) => {
 
 app.get("/api/questions", async (req, res) => {
     try {
+        const grade = req.query.grade;
+
         const [rows] = await db.query(
-            "SELECT * FROM questions"
+            "SELECT * FROM questions WHERE grade = ?",
+            [grade]
         );
 
         res.json(rows);
