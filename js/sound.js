@@ -36,3 +36,16 @@ function playCorrectSound() {
 function playWrongSound() {
     playSound(250, 0.3, "triangle");
 }
+
+function playRoundWinnerSound() {
+    playSound(500, 0.2);
+    setTimeout(() => playSound(700, 0.2), 200);
+    setTimeout(() => playSound(900, 0.35), 400);
+}
+
+function playFinalWinnerSound() {
+    playSound(523, 0.3);
+    setTimeout(() => playSound(659, 0.3), 300);
+    setTimeout(() => playSound(784, 0.3), 600);
+    setTimeout(() => playSound(1047, 0.7), 900);
+}
