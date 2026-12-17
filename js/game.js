@@ -404,6 +404,10 @@ function finishRound(winner) {
         winner: winner
     });
 
+    if (winner !== null) {
+        playRoundWinnerSound();
+    }
+
     document.getElementById("blueRoundWins").textContent = blueRoundWins;
     document.getElementById("redRoundWins").textContent = redRoundWins;
 
