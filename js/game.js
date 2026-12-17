@@ -519,6 +519,10 @@ function finishGame() {
 
     gameOver = true;
 
+    if (blueRoundWins !== redRoundWins) {
+        playFinalWinnerSound();
+    }
+
     clearInterval(timerInterval);
 
     clearTimeout(roundTransitionTimeout);
