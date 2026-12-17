@@ -60,6 +60,12 @@ function showAnswerResult(team, isCorrect) {
 
     const color = isCorrect ? "#198754" : "#dc3545";
 
+    if (isCorrect) {
+        playCorrectSound();
+    } else {
+        playWrongSound();
+    }
+
     clearTimeout(
         team === "blue" ? blueResultTimeout : redResultTimeout
     );
