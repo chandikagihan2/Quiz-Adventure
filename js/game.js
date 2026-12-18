@@ -458,6 +458,7 @@ function finishRound(winner) {
     showWinnerCelebration(
         celebrationWinner,
         celebrationMessage,
+        matchFinished ? "VIEW RESULTS" : "GO NEXT ROUND →",
         function () {
 
             if (matchFinished) {
@@ -472,6 +473,20 @@ function finishRound(winner) {
             }
 
         }
+    );
+
+    if (matchFinished) {
+
+        finishGame();
+
+    } else {
+
+        roundNumber++;
+        startRound();
+
+    }
+
+}
     );
 
 }
