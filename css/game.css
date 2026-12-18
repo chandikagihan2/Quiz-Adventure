@@ -1,6 +1,10 @@
 
+* {
+    box-sizing: border-box;
+}
+
 body {
-    background-color: #eef2f8;
+    background: #eaf1fb;
     font-family: Arial, sans-serif;
     min-height: 100vh;
     margin: 0;
@@ -8,141 +12,188 @@ body {
 
 .game-container {
     display: grid;
-    grid-template-columns: 1fr 1.7fr 1fr;
-    gap: 15px;
+    grid-template-columns: minmax(230px, 1fr) minmax(420px, 1.7fr) minmax(230px, 1fr);
+    gap: 18px;
     padding: 20px;
     min-height: 100vh;
-    align-items: start;
+    align-items: stretch;
 }
 
+/* TEAM PANELS */
+
 .team-panel {
-    background-color: white;
-    border-radius: 20px;
+    background: white;
+    border-radius: 22px;
     overflow: hidden;
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    box-shadow: 0 8px 25px rgba(15, 23, 42, 0.12);
+    border: 1px solid #dbeafe;
+    display: flex;
+    flex-direction: column;
 }
 
 .blue-panel {
-    border-top: 5px solid #0284c7;
+    border-top: 7px solid #0284c7;
 }
 
 .red-panel {
-    border-top: 5px solid #ef4444;
+    border-top: 7px solid #ef4444;
 }
 
 .team-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 10px;
+    padding: 17px 20px;
     color: white;
-    font-weight: bold;
+    font-size: 21px;
+    font-weight: 900;
 }
 
 .blue-panel .team-header {
-    background-color: #0284c7;
+    background: linear-gradient(135deg, #0284c7, #0369a1);
 }
 
 .red-panel .team-header {
-    background-color: #ef4444;
+    background: linear-gradient(135deg, #ef4444, #b91c1c);
 }
 
 .score {
-    background-color: white;
-    color: #333;
-    border-radius: 50%;
-    padding: 5px 10px;
+    background: white;
+    color: #0f172a;
+    border-radius: 50px;
+    min-width: 48px;
+    min-height: 48px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 22px;
+    font-weight: 900;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
 }
+
+/* QUESTIONS */
 
 .question-box {
     text-align: center;
-    padding: 15px 5px;
+    padding: 30px 10px 20px;
+    min-height: 115px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
 .question-box h2 {
     color: #0284c7;
-    font-size: 28px;
-    font-weight: bold;
+    font-size: clamp(27px, 2.2vw, 38px);
+    font-weight: 900;
+    margin: 0;
 }
 
 .red-panel .question-box h2 {
     color: #ef4444;
 }
 
+/* ANSWER DISPLAY */
+
 .answer-display {
-    margin: 0 10px 10px;
-    padding: 10px;
+    margin: 0 15px 15px;
+    padding: 17px 10px;
+    min-height: 70px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     text-align: center;
-    font-size: 25px;
-    font-weight: bold;
-    color: #94a3b8;
-    border: 2px solid #e2e8f0;
-    border-radius: 12px;
-    background-color: #f8fafc;
+    font-size: 29px;
+    font-weight: 900;
+    color: #64748b;
+    border: 2px solid #dbeafe;
+    border-radius: 15px;
+    background: #f8fafc;
+    overflow-wrap: anywhere;
 }
+
+/* NUMBER PAD */
 
 .number-pad {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 8px;
-    padding: 10px;
+    gap: 10px;
+    padding: 15px;
+    flex-grow: 1;
 }
 
 .number-pad button {
-    background-color: white;
+    background: white;
     border: 2px solid #e2e8f0;
-    border-radius: 15px;
-    padding: 18px 5px;
-    font-size: 20px;
-    font-weight: bold;
-    box-shadow: 0 3px 5px rgba(0, 0, 0, 0.08);
+    border-radius: 16px;
+    min-height: 65px;
+    padding: 12px 5px;
+    font-size: 27px;
+    font-weight: 900;
+    color: #1e293b;
+    box-shadow: 0 4px 7px rgba(0, 0, 0, 0.07);
     cursor: pointer;
+    transition: transform 0.15s, background 0.15s;
 }
 
 .number-pad button:hover {
-    background-color: #e0f2fe;
+    background: #e0f2fe;
+    transform: translateY(-3px);
+}
+
+.number-pad button:active {
+    transform: scale(0.94);
 }
 
 .number-pad .wrong-btn {
-    background-color: #ef4444;
+    background: #ef4444;
     color: white;
     border: none;
 }
 
 .number-pad .correct-btn {
-    background-color: #0284c7;
+    background: #0284c7;
     color: white;
     border: none;
 }
 
+.red-panel .number-pad .correct-btn {
+    background: #ef4444;
+}
+
+/* MIDDLE PANEL */
+
 .middle-panel {
-    background-color: white;
-    border-radius: 20px;
-    min-height: 450px;
-    padding: 15px;
-    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+    background: white;
+    border-radius: 22px;
+    min-height: 500px;
+    padding: 18px;
+    box-shadow: 0 8px 25px rgba(15, 23, 42, 0.1);
+    border: 1px solid #dbeafe;
 }
 
 .round-info {
     text-align: center;
-    background-color: #eff6ff;
-    border-radius: 12px;
-    padding: 10px;
-    margin-bottom: 15px;
+    background: linear-gradient(135deg, #eff6ff, #dbeafe);
+    border-radius: 16px;
+    padding: 14px;
+    margin-bottom: 18px;
+    border: 1px solid #bfdbfe;
 }
 
-.round-info>span {
-    font-size: 20px;
-    font-weight: bold;
+.round-info > span {
+    font-size: 23px;
+    font-weight: 900;
     color: #0f172a;
 }
 
 .round-wins {
     display: flex;
     justify-content: center;
-    gap: 30px;
-    margin-top: 5px;
-    font-size: 13px;
+    gap: 35px;
+    margin-top: 8px;
+    font-size: 16px;
+    font-weight: bold;
 }
 
 .round-wins span:first-child {
@@ -158,23 +209,31 @@ body {
     justify-content: space-between;
     align-items: center;
     text-align: center;
+    padding: 5px 10px;
 }
 
 .team-info small {
     color: #64748b;
-    font-weight: bold;
+    font-weight: 900;
+    font-size: 14px;
 }
 
 .team-info h6 {
-    font-weight: bold;
+    font-weight: 900;
+    font-size: 25px;
+    margin-top: 5px;
+    margin-bottom: 0;
+    color: #0f172a;
 }
 
 .timer {
-    background-color: #0f172a;
+    background: #0f172a;
     color: white;
-    padding: 8px 15px;
-    border-radius: 20px;
-    font-weight: bold;
+    padding: 12px 22px;
+    border-radius: 15px;
+    font-size: 25px;
+    font-weight: 900;
+    box-shadow: 0 5px 12px rgba(15, 23, 42, 0.2);
 }
 
 /* TUG OF WAR AREA */
@@ -187,8 +246,9 @@ body {
     display: flex;
     justify-content: center;
     align-items: center;
-    border-radius: 15px;
+    border-radius: 18px;
     overflow: hidden;
+    border: 2px solid #dbeafe;
 }
 
 .tug-team {
@@ -227,20 +287,15 @@ body {
     transform: translateX(-50%);
 }
 
-/* BLUE TEAM PULL ANIMATION */
-
 .tug-team-blue.pulling img {
     animation: blueTeamPullAction 0.45s ease-in-out 2;
 }
-
-/* RED TEAM PULL ANIMATION */
 
 .tug-team-red.pulling img {
     animation: redTeamPullAction 0.45s ease-in-out 2;
 }
 
 @keyframes blueTeamPullAction {
-
     0% {
         transform: translateX(0) rotate(0deg);
     }
@@ -256,11 +311,9 @@ body {
     100% {
         transform: translateX(0) rotate(0deg);
     }
-
 }
 
 @keyframes redTeamPullAction {
-
     0% {
         transform: translateX(-50%) rotate(0deg);
     }
@@ -276,13 +329,12 @@ body {
     100% {
         transform: translateX(-50%) rotate(0deg);
     }
-
 }
 
 .center-line {
     position: absolute;
     height: 100%;
-    border-left: 3px dashed #94a3b8;
+    border-left: 3px dashed #64748b;
     z-index: 0;
 }
 
@@ -310,12 +362,17 @@ body {
     transition: left 0.5s ease;
 }
 
+/* ROUND STATUS */
+
 .round-status {
     text-align: center;
-    margin-top: 15px;
-    font-size: 15px;
-    font-weight: bold;
-    color: #475569;
+    margin-top: 18px;
+    padding: 12px;
+    font-size: 17px;
+    font-weight: 900;
+    color: #334155;
+    background: #f1f5f9;
+    border-radius: 12px;
 }
 
 /* WINNER CELEBRATION */
@@ -328,9 +385,7 @@ body {
     justify-content: center;
     align-items: center;
     overflow: hidden;
-    background: radial-gradient(circle at center,
-            rgba(30, 41, 59, 0.96),
-            rgba(2, 6, 23, 0.98));
+    background: radial-gradient(circle at center, rgba(30, 41, 59, 0.96), rgba(2, 6, 23, 0.98));
 }
 
 .winner-celebration.d-none {
@@ -473,7 +528,7 @@ body {
     color: #0f172a;
 }
 
-.finished-card>p {
+.finished-card > p {
     color: #64748b;
     font-size: 16px;
 }
@@ -559,8 +614,7 @@ body {
 
 /* RESPONSIVE */
 
-@media (max-width: 900px) {
-
+@media (max-width: 1100px) {
     .game-container {
         grid-template-columns: 1fr;
     }
@@ -569,9 +623,42 @@ body {
         grid-row: 1;
     }
 
+    .team-panel {
+        width: 100%;
+    }
+
+    .number-pad button {
+        min-height: 65px;
+    }
 }
 
-@media (max-width: 500px) {
+@media (max-width: 600px) {
+    .game-container {
+        padding: 10px;
+        gap: 12px;
+    }
+
+    .middle-panel {
+        padding: 12px;
+    }
+
+    .tug-area {
+        height: 320px;
+    }
+
+    .question-box h2 {
+        font-size: 27px;
+    }
+
+    .number-pad button {
+        min-height: 58px;
+        font-size: 23px;
+    }
+
+    .timer {
+        font-size: 20px;
+        padding: 10px 14px;
+    }
 
     .finished-card {
         padding: 20px 12px;
@@ -592,5 +679,4 @@ body {
     .finished-buttons button {
         width: 100%;
     }
-
 }
