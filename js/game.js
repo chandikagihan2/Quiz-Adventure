@@ -204,17 +204,46 @@ function updateGame() {
 
 }
 
+
+function animateTeamPull(team) {
+
+    const teamElement = document.querySelector(
+        team === "blue"
+            ? ".tug-team-blue"
+            : ".tug-team-red"
+    );
+
+    if (!teamElement) return;
+
+    teamElement.classList.remove("pulling");
+
+    void teamElement.offsetWidth;
+
+    teamElement.classList.add("pulling");
+
+    setTimeout(() => {
+        teamElement.classList.remove("pulling");
+    }, 700);
+
+}
+
+
 // MOVE ROPE
+
 function moveRope(team) {
 
     if (gameOver) return;
 
     if (team === "blue") {
 
+        animateTeamPull("blue");
+
         ropePosition = Math.max(5, ropePosition - 5);
         bluePower++;
 
     } else if (team === "red") {
+
+        animateTeamPull("red");
 
         ropePosition = Math.min(95, ropePosition + 5);
         redPower++;
