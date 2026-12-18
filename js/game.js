@@ -150,6 +150,7 @@ async function loadQuestions() {
 }
 
 // GET RANDOM QUESTION
+
 function getRandomQuestion() {
 
     if (questions.length === 0) {
@@ -160,7 +161,9 @@ function getRandomQuestion() {
         Math.random() * questions.length
     );
 
-    return questions[randomIndex];
+    const selectedQuestion = questions.splice(randomIndex, 1)[0];
+
+    return selectedQuestion;
 
 }
 
