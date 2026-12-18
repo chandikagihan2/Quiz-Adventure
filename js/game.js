@@ -282,13 +282,15 @@ function startRound() {
 }
 
 // WINNER CELEBRATION ANIMATION
-function showWinnerCelebration(winner, subtitle, callback) {
+
+function showWinnerCelebration(winner, subtitle, buttonText, callback) {
 
     const celebration = document.getElementById("winnerCelebration");
     const celebrationTrophy = document.getElementById("celebrationTrophy");
     const celebrationTitle = document.getElementById("celebrationTitle");
     const celebrationSubtitle = document.getElementById("celebrationSubtitle");
     const confettiContainer = document.getElementById("confettiContainer");
+    const nextRoundButton = document.getElementById("nextRoundButton");
 
     if (winner === "blue") {
 
@@ -311,6 +313,7 @@ function showWinnerCelebration(winner, subtitle, callback) {
     }
 
     celebrationSubtitle.textContent = subtitle;
+    nextRoundButton.textContent = buttonText;
 
     confettiContainer.innerHTML = "";
 
@@ -349,7 +352,7 @@ function showWinnerCelebration(winner, subtitle, callback) {
 
     celebration.classList.add("celebration-show");
 
-    roundTransitionTimeout = setTimeout(function () {
+    nextRoundButton.onclick = function () {
 
         celebration.classList.add("d-none");
         celebration.classList.remove("celebration-show");
@@ -358,7 +361,7 @@ function showWinnerCelebration(winner, subtitle, callback) {
 
         callback();
 
-    }, 3000);
+    };
 
 }
 
