@@ -417,17 +417,11 @@ function finishRound(winner) {
     let statusMessage;
 
     if (winner === "blue") {
-
         statusMessage = "TEAM A WINS ROUND " + roundNumber + "!";
-
     } else if (winner === "red") {
-
         statusMessage = "TEAM B WINS ROUND " + roundNumber + "!";
-
     } else {
-
         statusMessage = "ROUND " + roundNumber + " IS A DRAW!";
-
     }
 
     document.getElementById("roundStatus").textContent = statusMessage;
@@ -475,21 +469,8 @@ function finishRound(winner) {
         }
     );
 
-    if (matchFinished) {
-
-        finishGame();
-
-    } else {
-
-        roundNumber++;
-        startRound();
-
-    }
-
 }
-    );
 
-}
 
 // START TIMER
 function startTimer() {
