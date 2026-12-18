@@ -204,7 +204,7 @@ function updateGame() {
 
 }
 
-
+// ANIMATE TEAM PULL
 function animateTeamPull(team) {
 
     const teamElement = document.querySelector(
@@ -223,13 +223,11 @@ function animateTeamPull(team) {
 
     setTimeout(() => {
         teamElement.classList.remove("pulling");
-    }, 700);
+    }, 900);
 
 }
 
-
 // MOVE ROPE
-
 function moveRope(team) {
 
     if (gameOver) return;
@@ -311,7 +309,6 @@ function startRound() {
 }
 
 // WINNER CELEBRATION ANIMATION
-
 function showWinnerCelebration(winner, subtitle, buttonText, callback) {
 
     const celebration = document.getElementById("winnerCelebration");
@@ -499,7 +496,6 @@ function finishRound(winner) {
     );
 
 }
-
 
 // START TIMER
 function startTimer() {
