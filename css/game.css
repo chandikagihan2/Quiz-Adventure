@@ -188,6 +188,26 @@ body {
     overflow: hidden;
 }
 
+
+.tug-characters {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.center-line {
+    z-index: 0;
+}
+
+.rope {
+    position: relative;
+    z-index: 2;
+}
+
 .center-line {
     position: absolute;
     height: 100%;
