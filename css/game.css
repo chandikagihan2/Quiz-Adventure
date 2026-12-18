@@ -176,9 +176,10 @@ body {
     font-weight: bold;
 }
 
+
 .tug-area {
     position: relative;
-    height: clamp(400px, 55vh, 520px);
+    height: clamp(350px, 45vh, 450px);
     margin-top: 20px;
     background: linear-gradient(to bottom, #bae6fd 60%, #bbf7d0 60%);
     display: flex;
@@ -188,30 +189,68 @@ body {
     overflow: hidden;
 }
 
-
-.tug-characters {
+.tug-team {
     position: absolute;
-    width: 100%;
+    top: 0;
+    width: 50%;
     height: 100%;
-    object-fit: contain;
-    object-position: center;
+    overflow: hidden;
     z-index: 1;
     pointer-events: none;
 }
 
-.center-line {
-    z-index: 0;
+.tug-team-blue {
+    left: 0;
 }
 
-.rope {
-    position: relative;
-    z-index: 2;
+.tug-team-red {
+    right: 0;
+}
+
+.tug-team img {
+    width: 200%;
+    height: 85%;
+    max-width: none;
+    object-fit: contain;
+    object-position: center bottom;
+    display: block;
+    transform-origin: center bottom;
+}
+
+.tug-team-blue img {
+    animation: blueTeamPull 0.8s ease-in-out infinite alternate;
+}
+
+.tug-team-red img {
+    transform: translateX(-50%);
+    animation: redTeamPull 0.8s ease-in-out infinite alternate;
+}
+
+@keyframes blueTeamPull {
+    from {
+        transform: translateX(-4px) rotate(-1deg);
+    }
+
+    to {
+        transform: translateX(4px) rotate(1deg);
+    }
+}
+
+@keyframes redTeamPull {
+    from {
+        transform: translateX(calc(-50% - 4px)) rotate(1deg);
+    }
+
+    to {
+        transform: translateX(calc(-50% + 4px)) rotate(-1deg);
+    }
 }
 
 .center-line {
     position: absolute;
     height: 100%;
     border-left: 3px dashed #94a3b8;
+    z-index: 0;
 }
 
 .rope {
@@ -220,6 +259,7 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
+    z-index: 2;
 }
 
 .rope-line {
@@ -228,6 +268,15 @@ body {
     background: linear-gradient(to bottom, #a16207, #78350f);
     border-radius: 20px;
 }
+
+.rope-knot {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 35px;
+    transition: left 0.5s ease;
+}
+
 
 .rope-knot {
     position: absolute;
