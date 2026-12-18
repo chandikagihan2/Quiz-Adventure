@@ -1,3 +1,4 @@
+
 body {
     background-color: #eef2f8;
     font-family: Arial, sans-serif;
@@ -176,6 +177,7 @@ body {
     font-weight: bold;
 }
 
+/* TUG OF WAR AREA */
 
 .tug-area {
     position: relative;
@@ -218,32 +220,63 @@ body {
 }
 
 .tug-team-blue img {
-    animation: blueTeamPull 0.8s ease-in-out infinite alternate;
+    transform: translateX(0);
 }
 
 .tug-team-red img {
     transform: translateX(-50%);
-    animation: redTeamPull 0.8s ease-in-out infinite alternate;
 }
 
-@keyframes blueTeamPull {
-    from {
-        transform: translateX(-4px) rotate(-1deg);
-    }
+/* BLUE TEAM PULL ANIMATION */
 
-    to {
-        transform: translateX(4px) rotate(1deg);
-    }
+.tug-team-blue.pulling img {
+    animation: blueTeamPullAction 0.45s ease-in-out 2;
 }
 
-@keyframes redTeamPull {
-    from {
-        transform: translateX(calc(-50% - 4px)) rotate(1deg);
+/* RED TEAM PULL ANIMATION */
+
+.tug-team-red.pulling img {
+    animation: redTeamPullAction 0.45s ease-in-out 2;
+}
+
+@keyframes blueTeamPullAction {
+
+    0% {
+        transform: translateX(0) rotate(0deg);
     }
 
-    to {
-        transform: translateX(calc(-50% + 4px)) rotate(-1deg);
+    35% {
+        transform: translateX(22px) rotate(-4deg);
     }
+
+    70% {
+        transform: translateX(8px) rotate(2deg);
+    }
+
+    100% {
+        transform: translateX(0) rotate(0deg);
+    }
+
+}
+
+@keyframes redTeamPullAction {
+
+    0% {
+        transform: translateX(-50%) rotate(0deg);
+    }
+
+    35% {
+        transform: translateX(calc(-50% - 22px)) rotate(4deg);
+    }
+
+    70% {
+        transform: translateX(calc(-50% - 8px)) rotate(-2deg);
+    }
+
+    100% {
+        transform: translateX(-50%) rotate(0deg);
+    }
+
 }
 
 .center-line {
@@ -268,15 +301,6 @@ body {
     background: linear-gradient(to bottom, #a16207, #78350f);
     border-radius: 20px;
 }
-
-.rope-knot {
-    position: absolute;
-    left: 50%;
-    transform: translateX(-50%);
-    font-size: 35px;
-    transition: left 0.5s ease;
-}
-
 
 .rope-knot {
     position: absolute;
@@ -569,12 +593,4 @@ body {
         width: 100%;
     }
 
-}
-
-.tug-team-blue.pulling img {
-    animation: blueTeamPull 0.35s ease-in-out 2;
-}
-
-.tug-team-red.pulling img {
-    animation: redTeamPull 0.35s ease-in-out 2;
 }
