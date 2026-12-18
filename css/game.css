@@ -570,3 +570,11 @@ body {
     }
 
 }
+
+.tug-team-blue.pulling img {
+    animation: blueTeamPull 0.35s ease-in-out 2;
+}
+
+.tug-team-red.pulling img {
+    animation: redTeamPull 0.35s ease-in-out 2;
+}
